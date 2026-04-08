@@ -1,0 +1,30 @@
+backtester/
+│
+├── data/
+│   ├── loader.py
+│   ├── preprocess.py
+│
+├── strategy/
+│   ├── base.py
+│   ├── momentum.py
+│   ├── mean_reversion.py
+│
+├── execution/
+│   ├── broker.py
+│   ├── slippage.py
+│   ├── commission.py
+│
+├── portfolio/
+│   ├── portfolio.py
+│   ├── position.py
+│
+├── engine/
+│   ├── backtest.py
+│   ├── event.py
+│
+├── metrics/
+│   ├── performance.py
+│
+├── utils/
+│
+└── main.py
