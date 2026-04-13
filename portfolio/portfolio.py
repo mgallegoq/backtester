@@ -1,32 +1,44 @@
 
 
 class Portfolio:
-    def __init__(self, initial_cash=10000):
+    def __init__(self, initial_cash=10000, commission=0.001):
         self.cash = initial_cash
         self.positions = {}  # asset -> shares
         self.history = []
+        self.commission = commission
 
     def update(self, signals, prices):
+        n_buys = sum(1 for s in signals.values() if s == 1)
+
         for asset, signal in signals.items():
             price = prices[asset]
+
             if price is None or price <= 0:
                 continue
 
-            # initialize if not present
             if asset not in self.positions:
                 self.positions[asset] = 0
 
             # BUY
-            if signal == 1 and self.positions[asset] == 0:
-                allocation = self.cash / len(signals)
-                shares = allocation / price
+            if signal == 1 and self.positions[asset] == 0 and n_buys > 0:
+                allocation = self.cash / n_buys
 
+                cost = allocation
+                commission_fee = cost * self.commission
+                effective_cash = cost - commission_fee
+
+                shares = effective_cash / price
+                
                 self.positions[asset] += shares
-                self.cash -= shares * price
+                self.cash -= cost
 
             # SELL
             elif signal == -1 and self.positions[asset] > 0:
-                self.cash += self.positions[asset] * price
+                shares = self.positions[asset]
+                proceeds = shares * price
+                commission_fee = proceeds * self.commission
+
+                self.cash += (proceeds - commission_fee)
                 self.positions[asset] = 0
         
     def compute_value(self, prices):

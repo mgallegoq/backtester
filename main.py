@@ -73,4 +73,4 @@ def run_backtest(ticker="AAPL", start_date="2020-01-01", end_date="2026-01-01"):
 
 
 if __name__ == "__main__":
-    run_backtest(['AAPL', 'TSLA'])
+    run_backtest(['AAPL', 'TSLA', 'GOOGL'])
