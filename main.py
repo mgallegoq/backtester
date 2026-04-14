@@ -1,6 +1,8 @@
 from backtester.data.loader import load_data
 from backtester.data.handler import DataHandler
 from backtester.strategy.moving_average_crossover import MovingAverageCrossover
+from backtester.strategy.ma_rsi import MA_RSI
+from backtester.strategy.rsi import RSI
 from backtester.portfolio.portfolio import Portfolio
 from backtester.metrics.performance import compute_returns, total_return, sharpe_ratio, max_drawdown
 from backtester.metrics.plotting import plot_equity_curve, plot_drawdown
@@ -16,6 +18,8 @@ def run_backtest(ticker="AAPL", start_date="2020-01-01", end_date="2026-01-01"):
     # Initialize components
     handler = DataHandler(df)
     strategy = MovingAverageCrossover(handler, 20, 5)
+    strategy = RSI(handler, period = 20, lower_threshold=30, upper_threshold=80)
+    strategy = MA_RSI(handler, ma_long=50, ma_short=10, rsi_period=10, rsi_lower=40, rsi_upper=80)
     portfolio = Portfolio(initial_cash=10000)
 
     print("Starting backtest...\n")
@@ -39,7 +43,7 @@ def run_backtest(ticker="AAPL", start_date="2020-01-01", end_date="2026-01-01"):
         equity_curve.append(value)
         signals.append(signal)
         dates.append(handler.get_current_time())
-        print(handler.get_current_time(), value, signal)
+        # print(handler.get_current_time(), value, signal)
     # =====================
     # Performance summary
     # =====================
@@ -73,4 +77,4 @@ def run_backtest(ticker="AAPL", start_date="2020-01-01", end_date="2026-01-01"):
 
 
 if __name__ == "__main__":
-    run_backtest(['AAPL', 'TSLA', 'GOOGL'])
+    run_backtest(['AAPL', 'TSLA', 'MSFT'])
